@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gestión de ventas</title>
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="lateral" id="lateral" aria-label="Menú principal">
+      <div class="marca">
+        <span class="marca-icono">🧾</span>
+        <div>
+          <strong>Gestión de ventas</strong>
+          <small>Base de datos SQLite</small>
+        </div>
+      </div>
+      <nav class="menu" id="menu"></nav>
+      <div class="lateral-pie">
+        <button class="btn btn-lateral" data-accion="exportar">💾 Exportar base de datos</button>
+        <small>Los datos se guardan en este navegador.</small>
+      </div>
+    </aside>
+    <div class="velo" id="velo" data-accion="menu"></div>
+
+    <div class="principal">
+      <header class="barra-superior">
+        <button class="btn-icono hamburguesa" data-accion="menu" aria-label="Abrir menú">☰</button>
+        <h1 id="titulo-pagina">Panel</h1>
+        <span class="estado" id="estado-bd">Cargando…</span>
+      </header>
+      <main id="contenido" class="contenido">
+        <div class="cargando">Cargando la base de datos…</div>
+      </main>
+    </div>
+  </div>
+
+  <div id="modal" class="modal" hidden></div>
+  <div id="confirmacion" class="modal" hidden></div>
+  <div id="avisos" class="avisos" aria-live="polite"></div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.8.0/sql-wasm.js"></script>
+  <script src="js/database.js"></script>
+  <script src="js/modelo.js"></script>
+  <script src="js/vista.js"></script>
+  <script src="js/controlador.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
